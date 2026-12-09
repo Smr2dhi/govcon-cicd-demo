@@ -3,6 +3,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --legacy-peer-deps || npm install --legacy-peer-deps
 COPY . .
+ARG REACT_APP_SKIP_AUTH=true
+ENV REACT_APP_SKIP_AUTH=${REACT_APP_SKIP_AUTH}
 RUN npm run build
 
 FROM nginx:alpine
